@@ -1,5 +1,4 @@
-#c51d714a878e99039b1d4107
-# https://v6.exchangerate-api.com/v6/c51d714a878e99039b1d4107/latest/USD
+
 import streamlit as st
 import requests
     
@@ -30,7 +29,7 @@ baseURL = "https://v6.exchangerate-api.com/v6/c51d714a878e99039b1d4107/latest/NP
 try:
     if st.button("Convert"):
         currencyMultiplier = getCurrencyMultiplier(baseURL, country)
-        st.write(currencyMultiplier)
+        st.write(f"1 NPR = {currencyMultiplier} {country}")
         if currencyMultiplier != None:
             convertedAmount = NPRIntoCurrency(amount, currencyMultiplier)
             if convertedAmount != None:
